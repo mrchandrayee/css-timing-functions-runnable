@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: #070b16; color: #eaf1ff; }
+body { min-width: 320px; min-height: 100vh; margin: 0; padding: 28px 16px; background: radial-gradient(ellipse at 50% 0%, #152846 0%, #070b16 58%); }
+.page { width: min(100%, 720px); margin: auto; }
+header { text-align: center; margin-bottom: 22px; }
+h1 { margin: 0; color: #8fcaff; font-size: clamp(22px, 5vw, 32px); font-weight: 850; letter-spacing: -.7px; text-shadow: 0 0 10px #399bff70; }
+header p { margin: 8px 0 0; color: #8492aa; font-size: 11px; }
+.examples { display: grid; gap: 12px; max-width: 570px; margin: auto; }
+.card { --accent: #08b5d2; padding: 13px 15px 12px; border: 1px solid #1d2b43; border-radius: 13px; background: linear-gradient(145deg, #192438, #111a2b); box-shadow: 0 8px 20px #0003; }
+.green { --accent: #20c66b; } .orange { --accent: #ff681e; } .purple { --accent: #a64bfa; } .red { --accent: #ff3d45; }
+h2 { margin: 0 0 10px; color: #39b9f2; font-size: 11px; font-weight: 800; text-align: center; }
+.track { position: relative; height: 62px; overflow: hidden; border: 1px solid #263248; border-radius: 8px; background: #0b1424; }
+.dot { position: absolute; top: 50%; left: 10px; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 11px color-mix(in srgb, var(--accent) 55%, transparent); animation: travel 2.8s infinite alternate both; will-change: left; }
+.linear { animation-timing-function: linear; }
+.ease-in { animation-timing-function: ease-in; }
+.ease-out { animation-timing-function: ease-out; }
+.ease-in-out { animation-timing-function: ease-in-out; }
+.bouncy { animation-timing-function: cubic-bezier(.68, -0.6, .32, 1.6); }
+@keyframes travel { from { left: 10px; } to { left: calc(100% - 26px); } }
+code { display: block; width: fit-content; max-width: 100%; margin-top: 9px; padding: 6px 8px; overflow-wrap: anywhere; border-radius: 5px; background: #03070d; color: #4fc88b; font: 9px/1.4 "SFMono-Regular", Consolas, monospace; }
+.controls { max-width: 570px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px auto 0; color: #71809a; font: 9px "Courier New", monospace; letter-spacing: .8px; }
+.controls div { display: flex; gap: 7px; }
+button { padding: 8px 12px; border: 1px solid #2b4567; border-radius: 6px; background: #111b2d; color: #bdd2ef; font: inherit; letter-spacing: 0; cursor: pointer; }
+button:hover { border-color: #42bdf4; color: white; }
+body.paused .dot { animation-play-state: paused; }
+@media (max-width: 480px) { body { padding: 22px 11px; } .card { padding: 12px; } .track { height: 56px; } .controls { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation-duration: .01ms; animation-iteration-count: 1; } }

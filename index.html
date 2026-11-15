@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Timing Functions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>CSS TIMING FUNCTIONS</h1>
+      <p>See how different timing functions change the same movement.</p>
+    </header>
+    <section class="examples">
+      <article class="card cyan"><h2>linear</h2><div class="track"><i class="dot linear"></i></div><code>animation-timing-function: linear;</code></article>
+      <article class="card green"><h2>ease-in</h2><div class="track"><i class="dot ease-in"></i></div><code>animation-timing-function: ease-in;</code></article>
+      <article class="card orange"><h2>ease-out</h2><div class="track"><i class="dot ease-out"></i></div><code>animation-timing-function: ease-out;</code></article>
+      <article class="card purple"><h2>ease-in-out</h2><div class="track"><i class="dot ease-in-out"></i></div><code>animation-timing-function: ease-in-out;</code></article>
+      <article class="card red"><h2>custom (bouncy)</h2><div class="track"><i class="dot bouncy"></i></div><code>cubic-bezier(.68, -0.6, .32, 1.6);</code></article>
+    </section>
+    <nav class="controls" aria-label="Animation controls">
+      <span>CSS ANIMATION PLAYGROUND</span>
+      <div><button id="replay" type="button">Replay</button><button id="toggle" type="button" aria-pressed="false">Pause</button></div>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
